@@ -15,11 +15,12 @@ test.describe('UI of cart page - Logged in', () => {
         await expect(page.getByTestId('cart-desc-label')).toBeVisible();
         await expect(page.getByRole('button', { name: 'Continue Shopping' })).toBeVisible();
         await expect(page.getByRole('button', { name: 'Checkout' })).toBeVisible();
+        await expect("abc").toBe("anc");
     })
 });
 
 test.describe('Add item then verify', () => {
-    test.beforeEach('Add item to the cart', async({inventoryPage, page, inventoryData})=>{
+    test.beforeEach('Add item to the cart', async ({ inventoryPage, page, inventoryData }) => {
         await inventoryPage.openInventoryPage();
         await inventoryPage.addProductToCart(inventoryData.item1);
         await page.getByTestId('shopping-cart-link').click();
@@ -27,7 +28,7 @@ test.describe('Add item then verify', () => {
     })
 
     test('Verify information of added item', async ({ cartPage, page }) => {
-        await test.step('Verify thong tin', async () => { 
+        await test.step('Verify thong tin', async () => {
             await expect(page.getByTestId('item-quantity')).toBeVisible();
             await expect(await page.getByTestId('item-quantity').innerText()).toBe('1');
             console.log(await page.getByTestId('item-quantity').innerText());
